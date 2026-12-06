@@ -82,48 +82,79 @@ BULLER JOHN PAGE was indicted for stealing a cloth cloak, value 12 s. the proper
 
 <details>
   <summary>Corrections de l'atelier</summary>
+  
   1. Isoler le numéro du procès et le nom de l'accusé
+
 Rechercher : ^(\d*)(?:\. )?([A-Z ]+){1,2}
+
 Remplacer : $1|$2|
 
+
   2. Identifier le motif et l'isoler du nom de la victime
-Rechercher : (?:was|were) indicted(?: for )?(.*?) the property of 
+
+Rechercher : (?:was|were) indicted(?: for )?(.*?) the property of
+
 Remplacer : $1|
 
-  3. Identifier le nom de la victime et la date et ajouter des séparateurs 
+
+  3. Identifier le nom de la victime et la date et ajouter des séparateurs
+
 Rechercher : ([A-Z][a-z]+\.? \d{1,2}(?:th|d|st)?)(?= ?\.)
+
 Remplacer : |$1|
 
+
   4. Identifier le verdict et supprimer les témoignages
+
 Rehercher : (\|)(?: \. ).*?([A-Z]+ )?(GUILTY)
+
 Remplacer : $1$2$3
 
+
   5. Identifier le jury et ajouter un séparateur
+
 Rechercher : (?: ?\. Tried by )
+
 Remplacer : |
+
 
   6. Identifier le juge, ajouter un séparateur
+
 Recherche :  before
+
 Remplacer : |
 
+
   7. Identifier les sentences, les séparer par une virgule, ajouter le séparateur
+
 Rechercher : \[([A-Z][a-z]+)\. ou (?:\[)([A-Z][a-z]+)
+
 Remplacer : |$1
 
 Rechercher :  See summary.] \|
+
 Remplacer : , 
 
 Supprimer :  See summary\.\]
 
   8. Pour avoir une ligne par paragraphe
+
 Rechercher : $
+
 Remplacer : #
+
 Rechercher : ##
+
 Remplacer : #
+
 Rechercher : #
+
 Remplacer : \n
 
+
   9. Nettoyages autour des séparateurs 
+
 Rechercher : [ ,\.]\|
+
 Remplacer : |
-<\details>
+
